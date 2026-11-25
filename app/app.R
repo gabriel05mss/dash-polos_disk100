@@ -27,7 +27,9 @@ modulos <- c(
   "orientacao_sexual.R",
   "relacao_suspeito.R",
   "tipo_atendimento.R",
-  "equipe.R"
+  "equipe.R",
+  "cenario.R",
+  "violacao.R"
 )
 
 for (modulo in modulos) {
@@ -148,6 +150,8 @@ server <- function(input, output, session) {
             bs4SidebarMenuItem("Pessoa possui Deficiência", tabName = "deficiente", icon = icon("wheelchair")),
             bs4SidebarMenuItem("Tipo Atendimento", tabName = "tipo_atendimento", icon = icon("clipboard-list")),
             bs4SidebarMenuItem("Relação com o Suspeito", tabName = "relacao_suspeito", icon = icon("people-arrows")),
+            bs4SidebarMenuItem("Cenário da Violencia", tabName = "cenario", icon = icon("house-damage")),
+            bs4SidebarMenuItem("Tipo de Violação", tabName = "violacao", icon = icon("exclamation-triangle")),
             bs4SidebarMenuItem("Equipe", tabName = "equipe", icon = icon("users"))
           )
         ),
@@ -162,6 +166,8 @@ server <- function(input, output, session) {
             bs4TabItem(tabName = "cor_raca", Pcor_racaUI("cor_raca")),
             bs4TabItem(tabName = "escolaridade", PescolaridadeUI("escolaridade")),
             bs4TabItem(tabName = "orientacao_sexual", PorientacaoUI("orientacao_sexual")),
+            bs4TabItem(tabName = "cenario", CenarioUI("cenario")),
+            bs4TabItem(tabName = "violacao", ViolacaoUI("violacao")),
             bs4TabItem(tabName = "relacao_suspeito", PsuspeitoUI("relacao_suspeito"))
           )
         ),
@@ -188,6 +194,8 @@ server <- function(input, output, session) {
   callModule(PorientacaoServer, "orientacao_sexual")
   callModule(Ptipo_atendimentoServer, "tipo_atendimento")
   callModule(equipeServer, "equipe")
+  callModule(CenarioServer, "cenario")
+  callModule(ViolacaoServer, "violacao")
 }
 
 shinyApp(ui = ui, server = server)
