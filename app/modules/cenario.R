@@ -4,7 +4,7 @@ CenarioUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Cenário x Denuncias - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Cenário x Denùncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ CenarioUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição de Cenário da Violencia', align = 'center'), #trocar titulo
+        title = h1('Distribuição de Cenário da Violência 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -560,7 +560,8 @@ CenarioServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = cenario_padrao,
       titulo_x = "Cenário",
-      titulo_y = "variação"
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

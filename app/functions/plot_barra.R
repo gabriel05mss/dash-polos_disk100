@@ -11,8 +11,11 @@ grafico_barras_horizontal <- function(
     cor = NULL,
     ordenar = TRUE,
     decrescente = TRUE,
-    altura = NULL
-) {
+    altura = NULL,
+    permitir_negativos = FALSE,   # NOVO
+    cor_positivo = "#2e7d32",     # NOVO
+    cor_negativo = "#c62828"      # NOVO
+)  {
   
   # Validação dos pacotes
   if (!requireNamespace("dplyr", quietly = TRUE) ||
@@ -71,10 +74,16 @@ grafico_barras_horizontal <- function(
       title = list(text = titulo_x),
       reversed = TRUE
     ) %>%
+    # DEPOIS:
     highcharter::hc_yAxis(
       title = list(text = titulo_y),
       labels = list(enabled = FALSE),
-      min = 0
+      min = if (permitir_negativos) NULL else 0,
+      plotLines = if (permitir_negativos) {
+        list(list(value = 0, width = 1, color = "#000000", zIndex = 5))
+      } else {
+        NULL
+      }
     ) %>%
     highcharter::hc_tooltip(
       pointFormat = "<b>{point.y:,.0f}</b>"
@@ -92,9 +101,16 @@ grafico_barras_horizontal <- function(
         )
       )
     ) %>%
+    # DEPOIS:
     highcharter::hc_add_series(
       name = "Frequência",
-      data = dados_grafico$frequencia,
+      data = if (permitir_negativos) {
+        lapply(dados_grafico$frequencia, function(v) {
+          list(y = v, color = if (v >= 0) cor_positivo else cor_negativo)
+        })
+      } else {
+        dados_grafico$frequencia
+      },
       color = cor,
       showInLegend = FALSE
     )

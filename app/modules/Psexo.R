@@ -4,7 +4,7 @@ PsexoUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Sexo x Denuncias - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Sexo x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ PsexoUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distrubuição Sexo', align = 'center'), #trocar titulo
+        title = h1('Distribuição Sexo 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -459,7 +459,8 @@ PsexoServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = sexo_padrao,
       titulo_x = "Sexo",
-      titulo_y = "Variação das denúncias"
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

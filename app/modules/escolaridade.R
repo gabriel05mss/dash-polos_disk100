@@ -4,7 +4,7 @@ PescolaridadeUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Escolaridade x Denuncias - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Escolaridade x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ PescolaridadeUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição de Escolaridade', align = 'center'), #trocar titulo
+        title = h1('Distribuição de Escolaridade 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -460,7 +460,8 @@ PescolaridadeServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = escolaridade_padrao,
       titulo_x = "Escolaridade",
-      titulo_y = "Variação das denúncias"
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

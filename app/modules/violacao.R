@@ -4,7 +4,7 @@ ViolacaoUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Tipo de Violencia x Denuncias - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Tipo de Violência x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ ViolacaoUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição de Tipo de Violencia', align = 'center'), #trocar titulo
+        title = h1('Distribuição de Tipo de Violência 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -483,7 +483,7 @@ ViolacaoServer <- function(input, output, session) {
       dados = dataplot,
       frequencia = freq,
       grupo = violacao_categoria,
-      titulo_x = "Tipo de Violencia",
+      titulo_x = "Tipo de Violência",
       titulo_y = "Número de denúncias"
     )
     
@@ -559,8 +559,9 @@ ViolacaoServer <- function(input, output, session) {
       dados = dataplot,
       frequencia = diferenca,
       grupo = violacao_categoria,
-      titulo_x = "Tipo de Violencia",
-      titulo_y = "variação"
+      titulo_x = "Tipo de Violência",
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

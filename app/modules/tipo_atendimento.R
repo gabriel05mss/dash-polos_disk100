@@ -4,7 +4,7 @@ Ptipo_atendimentoUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Tipo Atendimento x Denuncias - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Tipo Atendimento x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ Ptipo_atendimentoUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição Tipo de Atendimento', align = 'center'), #trocar titulo
+        title = h1('Distribuição Tipo de Atendimento 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -459,7 +459,8 @@ Ptipo_atendimentoServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = canal_padrao,
       titulo_x = "Tipo de Atendimento",
-      titulo_y = "Variação das denúncias"
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

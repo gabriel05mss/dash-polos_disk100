@@ -4,7 +4,7 @@ PidadeUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Faixa Etaria x Denuncias - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Faixa Etaria x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ PidadeUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição de Faixa Etária', align = 'center'), #trocar titulo
+        title = h1('Distribuição de Faixa Etária 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -460,7 +460,8 @@ PidadeServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = faixa_etaria_padrao,
       titulo_x = "Faixa Etária",
-      titulo_y = "Variação das denúncias"
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

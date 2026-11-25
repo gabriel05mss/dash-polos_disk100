@@ -26,7 +26,7 @@ deficienteUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição de Deficiências',
+        title = h1('Distribuição de Deficiências 2026/1',
                    align = 'center'),
         width = 6,
         collapsible = TRUE,
@@ -482,7 +482,8 @@ deficienteServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = deficiencia_padrao,
       titulo_x = "Deficiência",
-      titulo_y = "Diferença 2026/1 com 2025/1"
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

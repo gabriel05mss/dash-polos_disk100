@@ -4,7 +4,7 @@ Pcor_racaUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Cor/raca x Denuncias - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Cor/raça x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ Pcor_racaUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição de Raça', align = 'center'), #trocar titulo
+        title = h1('Distribuição de Raça 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -560,7 +560,8 @@ Pcor_racaServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = cor_raca_padrao,
       titulo_x = "Cor/raca",
-      titulo_y = "variação"
+      titulo_y = "variação",
+      permitir_negativos = TRUE #NOVO
     )
     
   })

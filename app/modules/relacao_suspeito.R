@@ -4,7 +4,7 @@ PsuspeitoUI <- function(id) {
     
     fluidRow(
       box(
-        title = h1('Relação Vitima-Suspeito por Denuncia - Dados Disque 100', align = 'center'), #trocar titulo
+        title = h1('Relação Vitima-Suspeito por Denúncia - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -22,7 +22,7 @@ PsuspeitoUI <- function(id) {
     fluidRow(
       
       box(
-        title = h1('Distribuição Relação Vitima-Suspeito', align = 'center'), #trocar titulo
+        title = h1('Distribuição Relação Vitima-Suspeito 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -459,7 +459,8 @@ PsuspeitoServer <- function(input, output, session) {
       frequencia = diferenca,
       grupo = relacao_padrao,
       titulo_x = "Relação com Suspeito",
-      titulo_y = "Variação das denúncias"
+      titulo_y = "Variação das denúncias",
+      permitir_negativos = TRUE #NOVO
     )
     
   })
