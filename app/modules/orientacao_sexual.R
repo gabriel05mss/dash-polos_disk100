@@ -2,9 +2,45 @@ PorientacaoUI <- function(id) {
   ns <- NS(id)
   fluidPage(
     
+    # OBSERVAÇÃO ----
+    
     fluidRow(
       box(
-        title = h1('Orientação sexual x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
+        width = 12,
+        div(
+          style = "font-size: 16px; text-align: justify; border-left: 5px solid #ffae00; padding-left: 15px;",
+          
+          p(
+            strong("Observação:"),
+            "Ser uma pessoa trans é uma identidade de gênero, e não uma orientação sexual."
+          ),
+          
+          p("Na prática, são dois aspectos diferentes da vida de alguém:"),
+          
+          tags$ul(
+            tags$li(
+              strong("Identidade de gênero:"),
+              "é como a pessoa se reconhece e se sente internamente em relação ao próprio gênero (homem, mulher, pessoa não binária, travesti etc.). Uma pessoa é transgênero quando essa identidade difere do sexo atribuído no nascimento (e cisgênero, quando coincide)."
+            ),
+            tags$li(
+              strong("Orientação sexual:"),
+              "diz respeito a quem a pessoa sente atração afetiva, emocional ou sexual — por exemplo, ser heterossexual, homossexual (lésbica/gay), bissexual, pansexual ou assexual."
+            )
+          ),
+          
+          p(
+            style = "margin-bottom: 0;",
+            "Por isso, uma pessoa trans pode ter qualquer orientação sexual. Por exemplo, um homem trans pode ser gay, hétero ou bissexual, assim como uma mulher trans pode ser lésbica, hétero ou bissexual."
+          )
+        )
+      )
+    ),
+    
+    # FILTROS ----
+    
+    fluidRow(
+      box(
+        title = h1('Orientação sexual e Identidade de Gênero x Denúncias - Dados Disque 100', align = 'center'), #trocar titulo
         width = 12,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -19,10 +55,12 @@ PorientacaoUI <- function(id) {
       )
     ),
     
+    # GRÁFICOS ----
+    
     fluidRow(
       
       box(
-        title = h1('Distribuição de Orientação sexual 2026/1', align = 'center'), #trocar titulo
+        title = h1('Distribuição de Orientação sexual e Identidade de Gênero 2026/1', align = 'center'), #trocar titulo
         width = 6,
         collapsible = TRUE,
         solidHeader = TRUE,
@@ -349,7 +387,7 @@ PorientacaoServer <- function(input, output, session) {
   })
   
   
-  # GRÁFICO 1 - DISTRIBUIÇÃO DE DEFICIÊNCIAS ----
+  # GRÁFICO 1 - DISTRIBUIÇÃO DE ORIENTAÇÃO SEXUAL E IDENTIDADE DE GÊNERO ----
   
   output$plot_1 <- renderHighchart({
     
@@ -385,7 +423,7 @@ PorientacaoServer <- function(input, output, session) {
       dados = dataplot,
       frequencia = freq,
       grupo = orientacao_padrao,
-      titulo_x = "Orientação Sexual",
+      titulo_x = "Orientação sexual / Identidade de gênero",
       titulo_y = "Número de denúncias"
     )
     
@@ -458,7 +496,7 @@ PorientacaoServer <- function(input, output, session) {
       dados = dataplot,
       frequencia = diferenca,
       grupo = orientacao_padrao,
-      titulo_x = "Orientação Sexual",
+      titulo_x = "Orientação sexual / Identidade de gênero",
       titulo_y = "Variação das denúncias",
       permitir_negativos = TRUE #NOVO
     )
